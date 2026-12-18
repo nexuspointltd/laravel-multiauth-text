@@ -43,7 +43,7 @@ class RoleCmd extends Command
         $roleModel = config('multiauth.models.role');
 
         try {
-            factory($roleModel)->create(['name' => $role]);
+            $roleModel::create(['name' => $role]);
             $this->info("Role with the name of $role is created");
         } catch (QueryException $e) {
             $this->error("Role name '{$role}' is already exist, choose another name");
