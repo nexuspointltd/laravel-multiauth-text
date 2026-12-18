@@ -5,7 +5,6 @@ namespace Bitfumes\Multiauth;
 use Illuminate\Support\Facades\Blade;
 use Illuminate\Support\Facades\Route;
 use Illuminate\Support\ServiceProvider;
-use Illuminate\Database\Eloquent\Factory;
 use Bitfumes\Multiauth\Console\Commands\Install;
 use Bitfumes\Multiauth\Console\Commands\RoleCmd;
 use Bitfumes\Multiauth\Console\Commands\SeedCmd;
@@ -38,20 +37,12 @@ class MultiauthServiceProvider extends ServiceProvider
     public function register()
     {
         if ($this->canHaveAdminBackend()) {
-            $this->loadFactories();
             $this->loadMiddleware();
             $this->registerExceptionHandler();
             app()->register(AuthServiceProvider::class);
         }
     }
 
-    protected function loadFactories()
-    {
-        $appFactories = scandir(database_path('/factories'));
-        $factoryPath  = !in_array('AdminFactory.php', $appFactories) ? __DIR__ . '/factories' : database_path('/factories');
-
-        $this->app->make(Factory::class)->load($factoryPath);
-    }
 
     /**
      * Register the package routes.
